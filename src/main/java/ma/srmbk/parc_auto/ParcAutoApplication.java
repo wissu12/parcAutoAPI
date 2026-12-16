@@ -8,6 +8,7 @@ public class ParcAutoApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ParcAutoApplication.class, args);
+		System.out.println("hello wiss");
 	}
 
 }
