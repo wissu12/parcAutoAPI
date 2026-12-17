@@ -9,4 +9,5 @@ import java.util.List;
 public interface DommageRepository extends JpaRepository<Dommage, String> {
 
     List<Dommage> findByEtatVehiculeIdInOrderByCreatedAtAsc(Collection<String> etatIds);
+    boolean existsByEtatVehiculeId(String etatVehiculeId);
 }

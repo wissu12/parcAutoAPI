@@ -1,5 +1,11 @@
 package ma.srmbk.parc_auto.service;
 
+import ma.srmbk.parc_auto.entity.enums.TypeEtat;
+
+import ma.srmbk.parc_auto.repository.DommageRepository;
+
+import ma.srmbk.parc_auto.repository.EtatVehiculeRepository;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
@@ -116,6 +122,8 @@ public class DemandeService {
     private final EntiteRepository entiteRepository;
     private final LocaliteRepository localiteRepository;
     private final VehiculeRepository vehiculeRepository;
+    private final EtatVehiculeRepository etatRepository;
+    private final DommageRepository dommageRepository;
     private final EntityManager entityManager;
 
     public DemandeService(
@@ -126,6 +134,8 @@ public class DemandeService {
             EntiteRepository entiteRepository,
             LocaliteRepository localiteRepository,
             VehiculeRepository vehiculeRepository,
+            EtatVehiculeRepository etatRepository,
+            DommageRepository dommageRepository,
             EntityManager entityManager
     ) {
         this.demandeRepository = demandeRepository;
@@ -135,6 +145,8 @@ public class DemandeService {
         this.entiteRepository = entiteRepository;
         this.localiteRepository = localiteRepository;
         this.vehiculeRepository = vehiculeRepository;
+        this.etatRepository = etatRepository;
+        this.dommageRepository = dommageRepository;
         this.entityManager = entityManager;
     }
 
@@ -1024,11 +1036,29 @@ public class DemandeService {
                 motifRefus,
                 annulable,
                 toAttributionResume(demande.getAttribution()),
+                problemeSignale(demande),
                 circuit,
                 demande.getDateAnnulation(),
                 demande.getCreatedAt(),
                 demande.getUpdatedAt()
         );
+    }
+
+    private static final Set<StatutDemande> STATUTS_VEHICULE_RECUPERE = Set.of(
+            StatutDemande.EN_COURS, StatutDemande.RETOUR_SAISI, StatutDemande.CLOTUREE);
+
+    /** EN_ATTENTE / RESOLU si l'agent a signalé un problème en récupérant le véhicule, sinon null. */
+    private String problemeSignale(Demande demande) {
+
+        if (!STATUTS_VEHICULE_RECUPERE.contains(demande.getStatut()) || demande.getAttribution() == null) {
+            return null;
+        }
+
+        return etatRepository
+                .findFirstByAttributionIdAndType(demande.getAttribution().getId(), TypeEtat.DEPART)
+                .filter(depart -> dommageRepository.existsByEtatVehiculeId(depart.getId()))
+                .map(depart -> depart.getDateVerification() == null ? "EN_ATTENTE" : "RESOLU")
+                .orElse(null);
     }
 
     private DemandeResponseDto.UtilisateurResumeDto resume(Utilisateur utilisateur) {

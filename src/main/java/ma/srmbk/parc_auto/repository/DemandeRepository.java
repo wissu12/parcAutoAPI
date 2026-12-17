@@ -29,6 +29,14 @@ public interface DemandeRepository extends
     List<Demande> findByAgentIdAndStatutInOrderByDateDepartDesc(
             String agentId, Collection<StatutDemande> statuts);
 
+    // Missions des localités d'un gestionnaire (retours à contrôler, historique)
+    List<Demande> findByLocaliteIdInAndStatutInOrderByDateDepartDesc(
+            Collection<String> localiteIds, Collection<StatutDemande> statuts);
+
+    // Statistiques : demandes créées depuis une date
+    List<Demande> findByLocaliteIdInAndCreatedAtGreaterThanEqual(
+            Collection<String> localiteIds, LocalDateTime depuis);
+
     // Nombre d'attributions actives du véhicule qui chevauchent la période
     @Query("""
             select count(d)

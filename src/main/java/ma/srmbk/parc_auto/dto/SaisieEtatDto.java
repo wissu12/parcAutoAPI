@@ -28,7 +28,7 @@ public record SaisieEtatDto(
         String remarque,
 
         @Size(max = 30, message = "Trop de dommages déclarés.")
-        List<@Valid DommageSaisi> dommages
+        @Valid List<DommageSaisi> dommages
 ) {
 
     public record DommageSaisi(

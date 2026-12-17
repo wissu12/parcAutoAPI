@@ -72,6 +72,14 @@ public class EtatVehicule {
     @Column(name = "dateVerification")
     private LocalDateTime dateVerification;
 
+    // Commentaire du gestionnaire lors du contrôle du retour (obligatoire si anomalie)
+    @Column(name = "commentaireVerification", length = 500)
+    private String commentaireVerification;
+
+    // Retour vérifié : le gestionnaire a mis le véhicule en maintenance
+    @Column(name = "miseEnMaintenance")
+    private Boolean miseEnMaintenance;
+
     @Column(name = "saisiPar", columnDefinition = "char(36)", nullable = false)
     private String saisiPar;
 
@@ -217,5 +225,21 @@ public class EtatVehicule {
 
     public void setPhotos(List<PhotoEtat> photos) {
         this.photos = photos;
+    }
+
+    public String getCommentaireVerification() {
+        return commentaireVerification;
+    }
+
+    public void setCommentaireVerification(String commentaireVerification) {
+        this.commentaireVerification = commentaireVerification;
+    }
+
+    public Boolean getMiseEnMaintenance() {
+        return miseEnMaintenance;
+    }
+
+    public void setMiseEnMaintenance(Boolean miseEnMaintenance) {
+        this.miseEnMaintenance = miseEnMaintenance;
     }
 }

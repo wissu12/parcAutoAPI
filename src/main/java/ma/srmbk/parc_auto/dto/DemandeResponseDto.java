@@ -32,6 +32,8 @@ public record DemandeResponseDto(
         String motifRefus,
         boolean annulable,
         AttributionResumeDto attribution,
+        // Problème signalé par l'agent à la récupération : EN_ATTENTE, RESOLU, sinon null
+        String problemeSignale,
         List<ValidationDto> validations,
         LocalDateTime dateAnnulation,
         LocalDateTime createdAt,

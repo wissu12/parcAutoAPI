@@ -59,6 +59,16 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    // Photo trop lourde (limites spring.servlet.multipart.*)
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, String>> handleTailleFichier(
+            org.springframework.web.multipart.MaxUploadSizeExceededException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CONTENT_TOO_LARGE)
+                .body(Map.of("message", "Les photos sont trop lourdes (8 Mo maximum par photo)."));
+    }
+
     // Erreurs de validation (@Valid) : premier message rencontré
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleValidation(

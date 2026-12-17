@@ -49,6 +49,9 @@ public record MissionDto(
             LocalDateTime dateSaisie,
             DemandeResponseDto.UtilisateurResumeDto saisiPar,
             LocalDateTime dateVerification,
+            String commentaireVerification,
+            DemandeResponseDto.UtilisateurResumeDto verifiePar,
+            Boolean miseEnMaintenance,
             List<DommageDto> dommages,
             List<PhotoDto> photos
     ) {
